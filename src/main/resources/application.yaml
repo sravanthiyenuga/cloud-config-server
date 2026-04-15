@@ -1,0 +1,31 @@
+server:
+  port: 9296
+
+spring:
+  application:
+    name: CONFIG-SERVER
+  zipkin:
+    baseUrl: http://zipkin-svc:9411
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/sravanthiyenuga/cloud-config-server
+          clone-on-start: true
+
+okta:
+  oauth2:
+    issuer: https://dev-15585796.okta.com/oauth2/default
+    audience: api://default
+
+
+
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: ${EUREKA_SERVER_ADDRESS:http://localhost:8761/eureka}
